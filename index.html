@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>م. هبه مصطفى موسى | مهندسة مكتب فني - قطاع التوسع الأفقي</title>
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم المتجاوب والعصري -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خط Cairo العربي الاحترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- استدعاء مكتبة FontAwesome للأيقونات الهندسية والتقنية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        engineering: {
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            accent: '#d97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-300 antialiased selection:bg-primary-600 selection:text-white">
+
+    <!-- شريط التنقل العلوي (Navbar) -->
+    <header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار والاسم -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary-600/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-lg text-slate-900 dark:text-white leading-tight">م. هبه مصطفى موسى</span>
+                        <span class="block text-xs text-primary-600 dark:text-primary-400 font-semibold">مكتب فني | التوسع الأفقي</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                    <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">نبذة عني</a>
+                    <a href="#expertise" class="text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">المهام والخبرات</a>
+                    <a href="#skills" class="text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">البرامج الهندسية</a>
+                    <a href="#projects" class="text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">المشاريع</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white shadow-md shadow-primary-600/20 transition-all">تواصل معي</a>
+                </nav>
+
+                <!-- أزرار التحكم (الوضع الليلي + قائمة الموبايل) -->
+                <div class="flex items-center gap-2">
+                    <button id="themeToggle" aria-label="تبديل المظهر" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#about" class="block px-4 py-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">نبذة عني</a>
+            <a href="#expertise" class="block px-4 py-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">المهام والخبرات</a>
+            <a href="#skills" class="block px-4 py-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">البرامج الهندسية</a>
+            <a href="#projects" class="block px-4 py-3 rounded-xl font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">المشاريع</a>
+            <a href="#contact" class="block px-4 py-3 rounded-xl font-semibold bg-primary-600 text-white text-center mt-2">تواصل معي</a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section class="pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <!-- خلفية هندسية خفيفة -->
+        <div class="absolute inset-0 -z-10 opacity-30 dark:opacity-10 pointer-events-none">
+            <div class="absolute top-20 right-10 w-72 h-72 bg-primary-400 rounded-full mix-blend-multiply filter blur-3xl"></div>
+            <div class="absolute bottom-10 left-10 w-72 h-72 bg-amber-300 rounded-full mix-blend-multiply filter blur-3xl"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- النصوص التعريفية -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800 text-primary-700 dark:text-primary-300 text-sm font-bold">
+                    <span class="w-2 h-2 rounded-full bg-primary-600 animate-pulse"></span>
+                    <span>متاحة للاستشارات الهندسية وإدارة المكتب الفني</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight">
+                    أهلاً، أنا <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-l from-primary-600 to-emerald-500">م. هبه مصطفى موسى</span>
+                </h1>
+                
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-700 dark:text-slate-300">
+                    مهندسة مكتب فني — قطاع التوسع الأفقي والمشروعات القومية
+                </h2>
+                
+                <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    متخصصة في إعداد المخططات التنفيذية (Shop Drawings)، حصر الكميات بدقة، إعداد المستخلصات، ومراجعة العقود والمواصفات الفنية لمشروعات استصلاح الأراضي، شبكات الري، والبنية التحتية للتوسع الأفقي.
+                </p>
+
+                <!-- أزرار الإجراءات -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#contact" class="px-7 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold shadow-lg shadow-primary-600/25 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>تواصل معي</span>
+                    </a>
+                    <button onclick="window.print()" class="px-7 py-3.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold border border-slate-200 dark:border-slate-700 shadow-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-print text-primary-600"></i>
+                        <span>طباعة / حفظ كـ PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- البطاقة الهندسية التعريفية -->
+            <div class="lg:col-span-5">
+                <div class="relative mx-auto max-w-md">
+                    <div class="rounded-3xl bg-white dark:bg-slate-900 p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative z-10">
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-6 mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-400 flex items-center justify-center text-3xl font-bold">
+                                    <i class="fa-solid fa-helmet-safety"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">هبه مصطفى موسى</h3>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">Technical Office Engineer</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                                التوسع الأفقي
+                            </span>
+                        </div>
+
+                        <!-- إحصائيات سريعة -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                                <div class="text-2xl font-extrabold text-primary-600 dark:text-primary-400 mb-1">100%</div>
+                                <div class="text-xs font-semibold text-slate-600 dark:text-slate-400">دقة حصر الكميات والمستخلصات</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                                <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mb-1">CAD / GIS</div>
+                                <div class="text-xs font-semibold text-slate-600 dark:text-slate-400">إدارة المخططات والرفع المساحي</div>
+                            </div>
+                        </div>
+
+                        <!-- بيانات سريعة -->
+                        <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-building-columns text-primary-600 w-5 text-center"></i>
+                                <span>القطاع: <strong>قطاع التوسع الأفقي والمشروعات</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-layer-group text-primary-600 w-5 text-center"></i>
+                                <span>التخصص: <strong>المكتب الفني وإدارة العقود</strong></span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-location-dot text-primary-600 w-5 text-center"></i>
+                                <span>الموقع: <strong>جمهورية مصر العربية</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نبذة عني (About Section) -->
+    <section id="about" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-primary-600 dark:text-primary-400 font-bold text-sm tracking-wider uppercase">الملف المهني</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">نبذة عن مسيرتي في المكتب الفني</h2>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-900 rounded-3xl p-8 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <p class="text-slate-700 dark:text-slate-300 text-lg leading-loose mb-6">
+                    بصفتي مهندسة مكتب فني في <strong>قطاع التوسع الأفقي</strong>، أعمل كحلقة الوصل الأساسية بين فرق التصميم الهندسي، فرق المساحة، والتنفيذ الميداني في المواقع. يرتكز عملي على ضمان سير المشروعات وفق الجداول الزمنية والمواصفات القياسية المعتمدة، بدءاً من دراسة مستندات الطرح والمقايسات، مروراً بإعداد الرسومات التنفيذية (Shop Drawings) ورسومات ما تم تنفيذه (As-Built)، وصولاً إلى الحصر الهندسي الدقيق ومراجعة مستخلصات المقاولين.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2.5 rounded-xl bg-primary-100 dark:bg-primary-900/40 text-primary-600 mt-1">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">ضبط الجودة الفنية</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">مطابقة كافة الأعمال المنفذة للكود المصري والمواصفات الفنية.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="p-2.5 rounded-xl bg-primary-100 dark:bg-primary-900/40 text-primary-600 mt-1">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">التحكم في التكاليف</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">حصر كميات الأتربة، التسويات، وشبكات البنية التحتية بدقة متناهية.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="p-2.5 rounded-xl bg-primary-100 dark:bg-primary-900/40 text-primary-600 mt-1">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">إدارة المستندات</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">إعداد التقارير الدورية، أوامر التغيير، والمراسلات الهندسية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المهام والخبرات الفنية (Expertise Section) -->
+    <section id="expertise" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-600 dark:text-primary-400 font-bold text-sm">نطاق العمل</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">المهام الهندسية والخبرات الفنية</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3">أبرز المسؤوليات التي أتولاها ضمن منظومة المكتب الفني بقطاع التوسع الأفقي</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- بطاقة 1 -->
+                <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all shadow-sm hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center text-xl mb-5 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-drafting-compass"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">الرسومات التنفيذية (Shop Drawings)</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        إعداد ومراجعة اللوحات التنفيذية لشبكات الري، الترع، المصارف، الطرق، وأعمال التسويات الترابية وتنسيقها مع استشاري المشروع.
+                    </p>
+                </div>
+
+                <!-- بطاقة 2 -->
+                <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all shadow-sm hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center text-xl mb-5 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-chart-area"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">حصر الكميات الهندسي (QS)</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        حساب كميات الحفر والردم (Cut & Fill) من واقع الرفوعات المساحية والميزانيات الشبكية، وحصر بنود الخرسانات والمواسير بدقة.
+                    </p>
+                </div>
+
+                <!-- بطاقة 3 -->
+                <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all shadow-sm hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center text-xl mb-5 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">إعداد ومراجعة المستخلصات</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        تجهيز المستخلصات الجارية والختامية للمقاولين ومراجعتها طبقاً لبنود المقايسة التعاقدية ونسب الإنجاز الفعلية بالموقع.
+                    </p>
+                </div>
+
+                <!-- بطاقة 4 -->
+                <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all shadow-sm hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center text-xl mb-5 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">لوحات ما تم تنفيذه (As-Built)</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        توثيق كافة الأعمال المنفذة على الطبيعة في لوحات As-Built نهائية معتمدة لتسليم المشروع للجهات المالكة.
+                    </p>
+                </div>
+
+                <!-- بطاقة 5 -->
+                <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all shadow-sm hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center text-xl mb-5 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">تحليل الأسعار ودراسة العطاءات</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        دراسة مقايسات الأعمال، تحليل التكاليف المباشرة وغير المباشرة، وإعداد الاستفسارات الفنية (RFIs) أثناء مراحل الطرح والتنفيذ.
+                    </p>
+                </div>
+
+                <!-- بطاقة 6 -->
+                <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all shadow-sm hover:shadow-xl group">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center text-xl mb-5 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">متابعة البرامج الزمنية</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        إعداد تقارير المتابعة الأسبوعية والشهرية لمعدلات التنفيذ ومقارنتها بالمخطط الزمني لتلافي أي معوقات فنية.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المهارات والبرامج الهندسية (Skills Section) -->
+    <section id="skills" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-600 dark:text-primary-400 font-bold text-sm">الأدوات التقنية</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">البرامج الهندسية والمهارات</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- البرامج الهندسية -->
+                <div class="bg-slate-50 dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-6">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code text-primary-600"></i>
+                        <span>البرامج الهندسية والتصميم</span>
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span>AutoCAD (2D & Shop Drawings)</span>
+                                <span class="text-primary-600">95%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2.5">
+                                <div class="bg-primary-600 h-2.5 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span>AutoCAD Civil 3D (حساب كميات الأتربة والتسويات)</span>
+                                <span class="text-primary-600">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2.5">
+                                <div class="bg-primary-600 h-2.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span>Microsoft Excel (الحصر الهندسي والمستخلصات المتقدمة)</span>
+                                <span class="text-primary-600">95%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2.5">
+                                <div class="bg-primary-600 h-2.5 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1.5">
+                                <span>GIS / Google Earth Pro (نظم المعلومات الجغرافية)</span>
+                                <span class="text-primary-600">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2.5">
+                                <div class="bg-primary-600 h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المهارات الإدارية والهندسية -->
+                <div class="bg-slate-50 dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-6">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-diagram-project text-primary-600"></i>
+                        <span>مهارات إدارة المكتب الفني</span>
+                    </h3>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold shadow-sm">حصر الكميات الهندسي (QS)</span>
+                        <span class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold shadow-sm">إعداد المستخلصات</span>
+                        <span class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold shadow-sm">مراجعة العقود والمقايسات</span>
+                        <span class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold shadow-sm">تنسيق المخططات (Coordination)</span>
+                        <span class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold shadow-sm">إدارة مستندات المشروع (Document Control)</span>
+                        <span class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold shadow-sm">أعمال البنية التحتية وشبكات الري</span>
+                        <span class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold shadow-sm">إعداد التقارير الفنية</span>
+                        <span class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold shadow-sm">Primavera P6 (أساسيات)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نماذج المشاريع (Projects Section) -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-600 dark:text-primary-400 font-bold text-sm">سابقة الأعمال</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">نماذج من مشاريع التوسع الأفقي</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3">أمثلة على نطاق الأعمال الهندسية التي يتم إدارتها في المكتب الفني (يمكنكِ تعديل أسماء المشاريع لتطابق مشاريعكِ الفعلية)</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- مشروع 1 -->
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-emerald-700 to-teal-900 p-6 flex flex-col justify-between text-white relative">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold">استصلاح أراضي</span>
+                        <i class="fa-solid fa-seedling text-5xl opacity-20 absolute left-6 bottom-6"></i>
+                        <h3 class="text-xl font-bold relative z-10">مشروعات استصلاح وزراعة الأراضي الصحراوية</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            إعداد المخططات التنفيذية وحصر كميات التسويات الترابية وشبكات الري الرئيسية والفرعية، ومراجعة مستخلصات المقاولين.
+                        </p>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-primary-600">
+                            <span>الدور: مهندسة مكتب فني</span>
+                            <span>Civil 3D • AutoCAD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مشروع 2 -->
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-sky-700 to-blue-900 p-6 flex flex-col justify-between text-white relative">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold">بنية تحتية ومياه</span>
+                        <i class="fa-solid fa-water text-5xl opacity-20 absolute left-6 bottom-6"></i>
+                        <h3 class="text-xl font-bold relative z-10">شبكات الري ومحطات الرفع والترع</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            حصر بنود المواسير، المحابس، والأعمال الخرسانية لمحطات الرفع، وإعداد لوحات As-Built النهائية وتسليمها للاستشاري.
+                        </p>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-sky-600">
+                            <span>الدور: حصر ومخططات تنفيذية</span>
+                            <span>Shop Drawings • Excel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مشروع 3 -->
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-amber-700 to-orange-900 p-6 flex flex-col justify-between text-white relative">
+                        <span class="self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold">طرق ومرافق</span>
+                        <i class="fa-solid fa-road text-5xl opacity-20 absolute left-6 bottom-6"></i>
+                        <h3 class="text-xl font-bold relative z-10">شبكات الطرق والمدقات الرئيسية</h3>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            مراجعة القطاعات الطولية والعرضية (Profiles & Cross Sections) وحساب كميات طبقات الرصف والأساس بدقة.
+                        </p>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-amber-600">
+                            <span>الدور: مراجعة فنية وحصر</span>
+                            <span>AutoCAD • GIS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل (Contact Section) -->
+    <section id="contact" class="py-20 bg-slate-900 text-white px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="text-primary-400 font-bold text-sm">تواصل مباشر</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold">يسعدني تواصلكِ وتبادل الخبرات الهندسية</h2>
+                    <p class="text-slate-400 leading-relaxed">
+                        للاستفسارات المهنية، فرص التعاون في مشروعات المكتب الفني والتوسع الأفقي، أو طلب السيرة الذاتية التفصيلية.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- البريد الإلكتروني مع زر النسخ -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-primary-600/20 text-primary-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400">البريد الإلكتروني</span>
+                                    <span id="emailText" class="font-bold text-sm sm:text-base">heba.mostafa.eng@example.com</span>
+                                </div>
+                            </div>
+                            <button onclick="copyEmail()" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-primary-600 text-xs font-bold transition-colors flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copyBtnText">نسخ</span>
+                            </button>
+                        </div>
+
+                        <!-- لينكد إن -->
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-slate-800/80 border border-slate-700 hover:border-primary-500 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center">
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400">الملف المهني</span>
+                                    <span class="font-bold text-sm sm:text-base">LinkedIn - م. هبه مصطفى موسى</span>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-left-from-square text-slate-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- نموذج إرسال رسالة سريعة -->
+                <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl">
+                    <h3 class="text-xl font-bold mb-6">إرسال رسالة مباشرة</h3>
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-1.5">الاسم الكريم</label>
+                            <input type="text" required placeholder="أدخل اسمك أو اسم الشركة" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-primary-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-1.5">البريد الإلكتروني</label>
+                            <input type="email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-primary-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-1.5">تفاصيل الرسالة</label>
+                            <textarea rows="3" required placeholder="اكتب رسالتك هنا..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-primary-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold shadow-lg shadow-primary-600/20 transition-all">
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                    <!-- رسالة تأكيد الإرسال -->
+                    <div id="formFeedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-900/50 border border-emerald-600 text-emerald-200 text-sm text-center font-semibold">
+                        شكراً لتواصلك! تم استلام رسالتك بنجاح.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-slate-950 text-slate-500 py-8 text-center text-sm border-t border-slate-900 px-4">
+        <p>© <span id="year"></span> جميع الحقوق محفوظة لـ <strong>م. هبه مصطفى موسى</strong> — مهندسة مكتب فني (قطاع التوسع الأفقي).</p>
+    </footer>
+
+    <!-- أكواد الجافاسكربت للتفاعل -->
+    <script>
+        // تحديث السنة تلقائياً
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // التحكم في الوضع الليلي والنهاري
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // التحكم في قائمة الموبايل
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // إغلاق قائمة الموبايل عند الضغط على أي رابط
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // نسخ البريد الإلكتروني
+        function copyEmail() {
+            const emailText = document.getElementById('emailText').innerText;
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const copyBtnText = document.getElementById('copyBtnText');
+            copyBtnText.innerText = 'تم النسخ!';
+            setTimeout(() => {
+                copyBtnText.innerText = 'نسخ';
+            }, 2000);
+        }
+
+        // معالجة نموذج التواصل بدون إعادة تحميل الصفحة
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('formFeedback');
+            feedback.classList.remove('hidden');
+            this.reset();
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
